@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.DS_Store
+frontend/node_modules/
+frontend/build/
+backend/node_modules/
+*.exe
+*.dmg
+*.AppImage
+package-lock.json
+frontend/package-lock.json
+backend/package-lock.json

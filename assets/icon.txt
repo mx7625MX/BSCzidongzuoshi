@@ -1,0 +1,3 @@
+# Icon placeholder
+This directory should contain icon.png for the application.
+For now, the app will work without it.
