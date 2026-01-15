@@ -1,0 +1,55 @@
+{
+  "name": "four-meme-market-maker",
+  "version": "1.0.0",
+  "description": "Four.meme自动做市机器人 - Automated Market Making Bot",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "node backend/server.js",
+    "frontend": "cd frontend && npm start",
+    "electron": "electron .",
+    "dev": "concurrently \"npm run backend\" \"wait-on http://localhost:3001 && electron .\"",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "npm run build:frontend && electron-builder",
+    "postinstall": "cd frontend && npm install && cd ../backend && npm install"
+  },
+  "keywords": [
+    "four.meme",
+    "market-maker",
+    "BSC",
+    "crypto",
+    "trading-bot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.fourmeme.marketmaker",
+    "productName": "Four.meme做市机器人",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "backend/**/*",
+      "frontend/build/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
